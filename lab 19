@@ -1,0 +1,16 @@
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import PowerTransformer
+
+a = pd.read_csv("data/day19_transform.csv")
+b = a.select_dtypes(include="number").columns[0]
+c = a[b].astype(float)
+d = np.log1p(c.clip(lower=0))
+e = np.sqrt(c.clip(lower=0))
+f = PowerTransformer(method="yeo-johnson", standardize=False)
+g = f.fit_transform(c.to_frame()).ravel()
+
+print(c.describe())
+print(pd.Series(d).describe())
+print(pd.Series(e).describe())
+print(pd.Series(g).describe())
