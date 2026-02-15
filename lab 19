@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn.preprocessing import PowerTransformer
 
-a = pd.read_csv("data/day19_transform.csv")
+a = pd.read_csv("/mnt/data/day19_transform.csv")
 b = a.select_dtypes(include="number").columns[0]
 c = a[b].astype(float)
 d = np.log1p(c.clip(lower=0))
